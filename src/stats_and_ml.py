@@ -1,3 +1,5 @@
+from typing import TypedDict
+
 import numpy as np
 import pandas as pd
 from sklearn.base import clone
@@ -29,13 +31,19 @@ def bootstrap_ci(data, statistic, n_bootstrap = 1000, confidence_level = 0.95):
 
     return lower, upper
 
+class MLPipelineResult(TypedDict):
+    metrics: pd.DataFrame
+    models: dict[str, Pipeline]
+    feature_importances: pd.DataFrame
+
+
 def run_ml_pipeline(
     data: pd.DataFrame,
     target_column: str = "diabetes_risk",
     group_column: str = "patient_id",
     test_size: float = 0.3,
     random_state: int = 42,
-) -> dict[str, object]:
+) -> MLPipelineResult:
     """Train and evaluate baseline and classification models with a group holdout."""
     required_columns = {target_column, group_column}
     missing_columns = required_columns.difference(data.columns)
@@ -96,7 +104,7 @@ def run_ml_pipeline(
             n_jobs=-1,
         ),
     }
-    models = {}
+    models: dict[str, Pipeline] = {}
     scores = []
     for name, estimator in estimators.items():
         model = Pipeline(
