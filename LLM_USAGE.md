@@ -46,3 +46,35 @@
 - **Prompt: [03_ml_question.ipynb] Gộp phần câu hỏi non-ML vào notebook 03, giữ tên tệp, rút gọn nội dung, đồng bộ câu hỏi với notebook 02 và cập nhật các phát hiện khi đổi Câu 2.**
 - **Purpose: Đối chiếu tiêu chí D1–D4, nắm cách trình bày động lực, tiêu chí và phát hiện chính; nhờ LLM biên tập trực tiếp bản nháp dựa trên nội dung có sẵn trong notebook.**
 - **Student overview: Kiểm tra bản nháp do LLM viết lại từ nội dung sẵn có, yêu cầu biên tập lại đoạn mở đầu và bổ sung phát hiện của Câu 2 vào phần cảm nhận cho đồng bộ với `02_analysis.ipynb`.**
+- ==============================
+- Tool Used: ChatGPT 
+- Prompt: [01_collection_exploration.ipynb] Hãy hướng dẫn cách khám phá các cột phân loại trong bộ dữ liệu bằng pandas: kiểm tra số lượng giá trị khác nhau, tần suất từng nhóm, giá trị phổ biến, cách viết không nhất quán và cách trình bày các phát hiện trong notebook.
+- Purpose: Hiểu cách đánh giá phân bố của từng biến phân loại, nhận diện những nhóm giá trị cần rà soát và trình bày kết quả khám phá dữ liệu có hệ thống.
+================================
+- Tool Used: ChatGPT 
+- Prompt: [01_collection_exploration.ipynb] Với các cột smoking_status, alcohol_consumption và income_bracket, hãy gợi ý cách phân tích dữ liệu thiếu bằng pandas: tính số lượng và tỷ lệ thiếu theo cột, số dòng có giá trị thiếu, các tổ hợp cột cùng thiếu và cách phân biệt NaN với chuỗi rỗng hoặc chỉ chứa khoảng trắng.
+- Purpose: Hiểu đầy đủ mức độ và mẫu hình dữ liệu thiếu trước khi chọn phương pháp xử lý; tránh nhầm chuỗi rỗng với một nhãn phân loại hợp lệ hoặc tự ý xóa hồ sơ.
+==================================
+- Tool Used: ChatGPT 
+- Prompt: [src/preprocessing.py] Hãy giúp thiết kế các hàm tiền xử lý biến phân loại trong pandas theo hướng không sửa trực tiếp DataFrame đầu vào: loại bỏ khoảng trắng thừa, chuyển chuỗi rỗng thành giá trị thiếu, sau đó điền Unknown cho những cột được chỉ định; giải thích cách tách từng bước thành hàm dễ kiểm thử.
+- Purpose: Hiểu cách tổ chức mã tiền xử lý thành các hàm có nhiệm vụ rõ ràng, giữ lại số dòng và biểu thị minh bạch những giá trị không được cung cấp thay vì xem chúng là dữ liệu đã khôi phục.
+==================================
+- Tool Used: ChatGPT 
+- Prompt: [src/preprocessing.py] Hãy đề xuất cách tìm file diabetes_risk.csv từ thư mục gốc dự án mà không phụ thuộc vào thư mục chạy hiện tại, rồi xuất DataFrame đã xử lý vào data/processed/diabetes_risk.csv với encoding phù hợp để đọc lại bằng Excel và pandas.
+- Purpose: Hiểu cách xử lý đường dẫn tương đối ổn định giữa notebook và script, đồng thời chuẩn hóa vị trí và encoding của file dữ liệu sau tiền xử lý.
+================================
+- Tool Used: ChatGPT 
+- Prompt: [environment.yml] Hãy đối chiếu các lệnh import trong notebook và thư mục src với danh sách dependency của Conda, chỉ ra thư viện nào cần khai báo và cách tổ chức phần dependencies để thành viên khác có thể tạo lại môi trường chạy dự án.
+- Purpose: Kiểm tra tính nhất quán giữa thư viện thực tế được sử dụng và file môi trường, hạn chế lỗi thiếu package khi cài đặt dự án trên máy khác.
+===============================
+- Tool Used: ChatGPT 
+- Prompt: [03_ml_question.ipynb] Giúp xây dựng câu hỏi Non-ML về hiệu áp, được tính bằng huyết áp tâm thu trừ huyết áp tâm trương, để so sánh nhóm High và Low; câu hỏi cần đáp ứng D3 và D5, nêu rõ biến dẫn xuất, phép so sánh/kiểm định và khoảng tin cậy 95%, kèm motivation.
+- Purpose: Chuyển tiêu chí D3–D5 thành một câu hỏi có biến dẫn xuất và bằng chứng định lượng cụ thể; làm rõ lý do câu hỏi đáng nghiên cứu và giới hạn diễn giải.
+===============================
+- Tool Used: ChatGPT 
+- Prompt: [03_ml_question.ipynb] Giúp diễn đạt câu hỏi Non-ML về sự khác biệt BMI giữa các nhóm nguy cơ Low, Moderate và High khi phân tầng/kiểm soát nhóm tuổi; đồng thời yêu cầu kiểm tra độ ổn định của kết luận khi thay đổi cách xử lý ngoại lai BMI. Câu hỏi cần gắn với D4 và D6, có motivation và nêu được bằng chứng cần báo cáo.
+- Purpose: Xây dựng câu hỏi phân tích có yếu tố kiểm soát tuổi và phân tích độ nhạy, tránh chỉ so sánh BMI chung mà bỏ qua khả năng khác biệt về cơ cấu tuổi hoặc ảnh hưởng của ngoại lai.
+===============================
+- Tool Used: ChatGPT 
+- Prompt: [02_analysis.ipynb] Hãy rà soát cách trình bày phần phân tích BMI theo nhóm nguy cơ và nhóm tuổi: giải thích vì sao dùng Kruskal–Wallis, cách so sánh các phương án xử lý ngoại lai IQR, và cách phân biệt ý nghĩa thống kê với độ lớn khác biệt thực tế.
+- Purpose: Hiểu cách trình bày quy trình phân tích và diễn giải kết quả thận trọng; không kết luận rằng mọi cặp nhóm đều khác nhau chỉ từ kiểm định Kruskal–Wallis hoặc xem p-value nhỏ là bằng chứng về tác động lớn.
