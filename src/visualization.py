@@ -1,5 +1,10 @@
+from io import BytesIO
+
 import matplotlib.pyplot as plt
 import pandas as pd
+from matplotlib.axes import Axes
+from matplotlib.backends.backend_agg import FigureCanvasAgg
+from matplotlib.figure import Figure
 
 
 def _get_axes(ax):
@@ -94,3 +99,15 @@ def plot_category_counts(
         "observations",
     )
     return ax
+
+
+def show_plot(fig: Figure, ax: Axes) -> None:
+    """Display a styled figure as an inline PNG."""
+    from IPython.display import Image, display
+
+    ax.spines[['top', 'right']].set_visible(False)
+    ax.set_axisbelow(True)
+    ax.grid(axis='y', alpha=0.2)
+    buffer = BytesIO()
+    FigureCanvasAgg(fig).print_png(buffer)
+    display(Image(data=buffer.getvalue()))
